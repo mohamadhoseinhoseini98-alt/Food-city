@@ -407,23 +407,6 @@
         </div>
     </footer>
 
-    <script>
-        const el = document.getElementById('masterplanCard');
-        if (el) {
-            const onMove = (e) => {
-                const rect = el.getBoundingClientRect();
-                const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
-                const y = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
-                const rotX = ((y - rect.height / 2) / (rect.height / 2)) * -10;
-                const rotY = ((x - rect.width / 2) / (rect.width / 2)) * 10;
-                el.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg) scale(1.02)`;
-            };
-            const onReset = () => { el.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)'; };
-            el.addEventListener('mousemove', onMove);
-            el.addEventListener('mouseleave', onReset);
-            el.addEventListener('touchmove', onMove);
-            el.addEventListener('touchend', onReset);
-        }
         <script>
         // 1. Parallax Scroll Effect for Golden Particles
         const glow = document.querySelector('.ambient-glow');
