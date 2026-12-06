@@ -90,6 +90,199 @@
             pointer-events: none;
             z-index: 2;
         }
+                /* --- HORIZONTAL PDF SHOWCASE --- */
+        .pdf-carousel-wrap {
+            margin-top: 35px;
+            width: 100%;
+            text-align: left;
+        }
+        .pdf-carousel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            padding: 0 4px;
+        }
+        .pdf-carousel-title {
+            font-size: 0.75rem;
+            color: var(--gold-light);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .pdf-swipe-hint {
+            font-size: 0.70rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+        .pdf-slider {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding: 6px 4px 18px 4px;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+            scrollbar-color: var(--gold-primary) rgba(255,255,255,0.05);
+        }
+        .pdf-slider::-webkit-scrollbar {
+            height: 4px;
+        }
+        .pdf-slider::-webkit-scrollbar-thumb {
+            background: var(--gold-primary);
+            border-radius: 4px;
+        }
+        .pdf-card {
+            flex: 0 0 270px;
+            scroll-snap-align: start;
+            background: linear-gradient(145deg, rgba(21, 24, 30, 0.95), rgba(12, 14, 18, 0.98));
+            border: 1px solid rgba(223, 183, 67, 0.25);
+            border-radius: 18px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+        }
+        .pdf-card:active {
+            transform: scale(0.98);
+        }
+        .pdf-card-badge {
+            display: inline-flex;
+            font-size: 0.65rem;
+            color: var(--gold-light);
+            background: rgba(223, 183, 67, 0.12);
+            border: 1px solid rgba(223, 183, 67, 0.3);
+            padding: 4px 10px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            width: fit-content;
+            margin-bottom: 12px;
+        }
+        .pdf-card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(223, 183, 67, 0.1);
+            border: 1px solid rgba(223, 183, 67, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-primary);
+            margin-bottom: 12px;
+        }
+        .pdf-card h4 {
+            font-size: 1.05rem;
+            color: #ffffff;
+            margin-bottom: 8px;
+            font-weight: 700;
+            line-height: 1.35;
+        }
+        .pdf-card p {
+            font-size: 0.80rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 16px;
+            flex-grow: 1;
+        }
+        .pdf-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 12px;
+        }
+        .pdf-meta-pages {
+            font-size: 0.70rem;
+            color: var(--gold-light);
+            font-weight: 600;
+        }
+        .pdf-read-action {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--gold-primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Modal Viewer */
+        .pdf-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 5, 7, 0.88);
+            backdrop-filter: blur(16px);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+        }
+        .pdf-modal-window {
+            background: #0d0f14;
+            border: 1px solid var(--gold-primary);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 900px;
+            height: 85vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.8);
+        }
+        .pdf-modal-header {
+            padding: 12px 18px;
+            background: #14171e;
+            border-bottom: 1px solid rgba(223, 183, 67, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .pdf-modal-title {
+            color: var(--gold-light);
+            font-weight: 700;
+            font-size: 0.88rem;
+        }
+        .pdf-modal-btns {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn-pdf-fullscreen {
+            background: rgba(223, 183, 67, 0.15);
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-primary);
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+        .btn-pdf-close {
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 1.6rem;
+            cursor: pointer;
+            line-height: 1;
+        }
+        .pdf-modal-body {
+            flex: 1;
+            width: 100%;
+            background: #1a1d24;
+        }
+        .pdf-modal-body iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
         .play-btn-overlay svg {
             width: 22px;
             height: 22px;
@@ -486,6 +679,66 @@
                     <a href="#register" class="btn-gold">Join VIP Priority List</a>
                     <a href="#vip-form" class="btn-outline">Institutional Data Room</a>
                 </div>
+                            <!-- ================= HORIZONTAL PDF DOSSIERS ================= -->
+            <div class="pdf-carousel-wrap">
+                <div class="pdf-carousel-header">
+                    <span class="pdf-carousel-title">
+                        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                        Strategic Briefings & Dossiers
+                    </span>
+                    <span class="pdf-swipe-hint">Swipe Horizontal ⟶</span>
+                </div>
+
+                <div class="pdf-slider">
+                    <!-- PDF Card 1: شهر غذا کجاست -->
+                    <div class="pdf-card" onclick="openPdfReader('doc1.pdf', 'Where is Food City?')">
+                        <div>
+                            <span class="pdf-card-badge">Dossier 01</span>
+                            <div class="pdf-card-icon">
+                                <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                            </div>
+                            <h4>Where is Food City?</h4>
+                            <p>Strategic macro-location, territorial accessibility, and destination infrastructure tailored for global visitor corridors.</p>
+                        </div>
+                        <div class="pdf-card-footer">
+                            <span class="pdf-meta-pages">Official Dossier • PDF</span>
+                            <span class="pdf-read-action">Read Document ↗</span>
+                        </div>
+                    </div>
+
+                    <!-- PDF Card 2: مقایسه فوت سیتی و دیزنی لند -->
+                    <div class="pdf-card" onclick="openPdfReader('doc2.pdf', 'Food City vs. Disneyland')">
+                        <div>
+                            <span class="pdf-card-badge">Dossier 02</span>
+                            <div class="pdf-card-icon">
+                                <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>
+                            </div>
+                            <h4>Food City vs. Disneyland</h4>
+                            <p>Comparative benchmarking: culinary experiential immersion vs. legacy theme parks, operational unit economics, and modern guest engagement.</p>
+                        </div>
+                        <div class="pdf-card-footer">
+                            <span class="pdf-meta-pages">Comparative Study • PDF</span>
+                            <span class="pdf-read-action">Read Document ↗</span>
+                        </div>
+                    </div>
+
+                    <!-- PDF Card 3: جسارت آینده را میسازد -->
+                    <div class="pdf-card" onclick="openPdfReader('doc3.pdf', 'Audacity Shapes the Future')">
+                        <div>
+                            <span class="pdf-card-badge">Dossier 03</span>
+                            <div class="pdf-card-icon">
+                                <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            </div>
+                            <h4>Audacity Shapes the Future</h4>
+                            <p>The executive manifesto and visionary thesis: redefining 21st-century leisure through bold architecture and gastronomic culture.</p>
+                        </div>
+                        <div class="pdf-card-footer">
+                            <span class="pdf-meta-pages">Executive Manifesto • PDF</span>
+                            <span class="pdf-read-action">Read Document ↗</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
             </div>
         </section>
 
@@ -750,6 +1003,45 @@
                 video.pause();
                 box.classList.remove('playing');
             }
+        }
+    </script>
+                    <!-- ================= PDF INTERACTIVE MODAL READER ================= -->
+    <div id="pdfModalBox" class="pdf-modal">
+        <div class="pdf-modal-window">
+            <div class="pdf-modal-header">
+                <span id="pdfModalTitle" class="pdf-modal-title">Food City Dossier</span>
+                <div class="pdf-modal-btns">
+                    <a id="pdfNativeLink" href="#" target="_blank" class="btn-pdf-fullscreen">Full View ↗</a>
+                    <button class="btn-pdf-close" onclick="closePdfReader()">&times;</button>
+                </div>
+            </div>
+            <div class="pdf-modal-body">
+                <iframe id="pdfFrame" src="" title="PDF Viewer"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openPdfReader(fileUrl, title) {
+            var frame = document.getElementById('pdfFrame');
+            var nativeLink = document.getElementById('pdfNativeLink');
+            var modalTitle = document.getElementById('pdfModalTitle');
+            var modalBox = document.getElementById('pdfModalBox');
+
+            frame.src = fileUrl;
+            nativeLink.href = fileUrl;
+            modalTitle.innerText = title;
+            modalBox.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePdfReader() {
+            var modalBox = document.getElementById('pdfModalBox');
+            var frame = document.getElementById('pdfFrame');
+
+            modalBox.style.display = 'none';
+            frame.src = '';
+            document.body.style.overflow = 'auto';
         }
     </script>
 </body>
