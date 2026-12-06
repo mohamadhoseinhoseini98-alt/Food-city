@@ -100,6 +100,159 @@
             opacity: 0;
             transform: translate(-50%, -50%) scale(0.8);
         }
+                /* --- STRATEGIC RELATIONS SECTION --- */
+        .relations-section {
+            padding: 85px 0;
+            position: relative;
+            z-index: 2;
+        }
+        .relations-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 40px;
+            align-items: start;
+        }
+        .relations-info {
+            background: linear-gradient(145deg, rgba(21, 24, 30, 0.95), rgba(14, 16, 19, 0.98));
+            border: 1px solid var(--bg-card-border);
+            border-radius: 20px;
+            padding: 36px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+        .relations-info h3 {
+            font-size: 1.65rem;
+            color: var(--gold-light);
+            margin-bottom: 14px;
+            font-weight: 700;
+        }
+        .relations-info p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+        .protocol-box {
+            background: rgba(223, 183, 67, 0.05);
+            border-left: 3px solid var(--gold-primary);
+            padding: 14px 18px;
+            border-radius: 0 10px 10px 0;
+            margin-bottom: 24px;
+        }
+        .protocol-box h4 {
+            color: var(--gold-primary);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 4px;
+        }
+        .protocol-box span {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            display: block;
+            line-height: 1.5;
+        }
+        .desk-contact-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px;
+            color: var(--text-main);
+            text-decoration: none;
+            padding: 12px 14px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            transition: all 0.25s ease;
+        }
+        .desk-contact-item:hover {
+            background: rgba(223, 183, 67, 0.08);
+            border-color: rgba(223, 183, 67, 0.3);
+            transform: translateY(-2px);
+        }
+        .desk-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(223, 183, 67, 0.12);
+            border: 1px solid rgba(223, 183, 67, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-primary);
+            flex-shrink: 0;
+        }
+        .inquiry-form-card {
+            background: rgba(21, 24, 30, 0.88);
+            border: 1px solid var(--bg-card-border);
+            border-radius: 20px;
+            padding: 36px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        .form-group {
+            margin-bottom: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .form-group label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gold-light);
+            font-weight: 600;
+        }
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            background: #090a0d;
+            border: 1px solid rgba(223, 183, 67, 0.2);
+            border-radius: 10px;
+            padding: 12px 14px;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 14px rgba(223, 183, 67, 0.25);
+            background: #0e1014;
+        }
+        .form-textarea {
+            resize: vertical;
+            min-height: 105px;
+        }
+        .btn-submit-inquiry {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #dfb743 0%, #b8932b 100%);
+            border: none;
+            border-radius: 10px;
+            color: #080706;
+            font-weight: 700;
+            font-size: 0.86rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 10px 25px rgba(223, 183, 67, 0.3);
+        }
+        .btn-submit-inquiry:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 32px rgba(223, 183, 67, 0.45);
+        }
+        @media (max-width: 860px) {
+            .relations-grid { grid-template-columns: 1fr; gap: 28px; }
+            .form-row { grid-template-columns: 1fr; gap: 16px; }
+            .relations-info, .inquiry-form-card { padding: 24px; }
+        }
         /* --- HEADER & BRAND LOGO --- */
         header { 
             padding: 14px 0; 
@@ -330,7 +483,7 @@
             <div class="hero-body">
                 <p>A flagship destination merging live masterclass pavilions, kinetic architecture, and multi-tier culinary immersion tailored for GCC & global tourist capitals.</p>
                 <div class="hero-cta">
-                    <a href="#register" class="btn-gold">Join VIP Priority List</a>
+                    <a href="#relations" class="btn-gold">Join VIP Priority List</a>
                     <a href="mailto:invest@discoverfoodcity.com" class="btn-outline">Institutional Data Room</a>
                 </div>
             </div>
@@ -447,7 +600,94 @@
             </div>
         </section>
     </main>
+    <!-- ================= STRATEGIC INQUIRIES & INVESTOR RELATIONS ================= -->
+    <section class="relations-section" id="relations">
+        <div class="container">
+            <div class="relations-grid">
+                
+                <!-- Left Column: Leadership & Executive Verification -->
+                <div class="relations-info">
+                    <span style="color: var(--gold-primary); font-size: 0.78rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; display: block; margin-bottom: 8px;">Institutional Gateway</span>
+                    <h3>Strategic Engagement & Investor Desk</h3>
+                    <p>Facilitating bilateral dialogues with sovereign wealth bodies, institutional co-development funds, master concessionaires, and premier culinary hospitality groups.</p>
+                    
+                    <div class="protocol-box">
+                        <h4>Governance & Bilateral NDA</h4>
+                        <span>Master financial engineering, blueprints, and unit economics are shared exclusively under bilateral non-disclosure covenants.</span>
+                    </div>
 
+                    <!-- Verified LinkedIn Profile -->
+                    <a href="https://www.linkedin.com/in/mohammadhossein-hosseini-09aa86373" target="_blank" rel="noopener noreferrer" class="desk-contact-item">
+                        <div class="desk-icon">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        </div>
+                        <div>
+                            <div style="font-size: 0.72rem; color: var(--gold-light); text-transform: uppercase; letter-spacing: 1px;">Leadership Verification</div>
+                            <div style="font-weight: 600; color: #ffffff;">Founder Profile on LinkedIn ↗</div>
+                        </div>
+                    </a>
+
+                    <!-- Institutional Inquiries -->
+                    <div class="desk-contact-item">
+                        <div class="desk-icon">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                        </div>
+                        <div>
+                            <div style="font-size: 0.72rem; color: var(--gold-light); text-transform: uppercase; letter-spacing: 1px;">Executive Inquiries</div>
+                            <div style="font-weight: 600; color: #ffffff;">invest@discoverfoodcity.com</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Institutional Inquiry Form -->
+                <div class="inquiry-form-card">
+                    <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" name="name" class="form-input" placeholder="e.g. Jean-Luc Dupont" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Title / Capacity</label>
+                                <input type="text" name="title" class="form-input" placeholder="e.g. Managing Director" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Entity / Institution</label>
+                                <input type="text" name="organization" class="form-input" placeholder="Fund, Family Office, or Authority" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Corporate Email</label>
+                                <input type="email" name="email" class="form-input" placeholder="director@organization.com" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Inquiry Mandate</label>
+                            <select name="mandate" class="form-select" required>
+                                <option value="co-investment">Strategic Co-Investment / Equity</option>
+                                <option value="land-concession">Municipal & Sovereign Land Concession</option>
+                                <option value="flagship-pavilion">Culinary Anchor / Brand Pavilion</option>
+                                <option value="data-room">Confidential Data Room Credentials</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Brief Scope of Interest</label>
+                            <textarea name="message" class="form-textarea" placeholder="Outline proposed participation scale, strategic footprint, or territorial alignment..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-submit-inquiry">
+                            Transmit Formal Inquiry
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
     <footer>
         <div class="container">
             <p>© 2026 Food City Megaproject. All Rights Reserved.</p>
