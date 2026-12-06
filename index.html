@@ -211,7 +211,15 @@
             text-transform: uppercase;
             letter-spacing: 1px;
         }
-
+        .pdf-card-img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(223, 183, 67, 0.3);
+            display: block;
+        }
         /* Modal Viewer */
         .pdf-modal {
             position: fixed;
@@ -694,9 +702,9 @@
                     <div class="pdf-card" onclick="openPdfReader('doc1.pdf', 'Where is Food City?')">
                         <div>
                             <span class="pdf-card-badge">Dossier 01</span>
-                            <div class="pdf-card-icon">
-                                <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                            </div>
+                            
+                            <img src="doc1.jpg" class="pdf-card-img" alt="Where is Food City?">
+                
                             <h4>Where is Food City?</h4>
                             <p>Strategic macro-location, territorial accessibility, and destination infrastructure tailored for global visitor corridors.</p>
                         </div>
@@ -710,9 +718,7 @@
                     <div class="pdf-card" onclick="openPdfReader('doc2.pdf', 'Food City vs. Disneyland')">
                         <div>
                             <span class="pdf-card-badge">Dossier 02</span>
-                            <div class="pdf-card-icon">
-                                <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>
-                            </div>
+                            <img src="doc2.jpg" class="pdf-card-img" alt="Food City vs. Disneyland">
                             <h4>Food City vs. Disneyland</h4>
                             <p>Comparative benchmarking: culinary experiential immersion vs. legacy theme parks, operational unit economics, and modern guest engagement.</p>
                         </div>
@@ -726,9 +732,7 @@
                     <div class="pdf-card" onclick="openPdfReader('doc3.pdf', 'Audacity Shapes the Future')">
                         <div>
                             <span class="pdf-card-badge">Dossier 03</span>
-                            <div class="pdf-card-icon">
-                                <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                            </div>
+                            <img src="doc3.jpg" class="pdf-card-img" alt="Audacity Shapes the Future">
                             <h4>Audacity Shapes the Future</h4>
                             <p>The executive manifesto and visionary thesis: redefining 21st-century leisure through bold architecture and gastronomic culture.</p>
                         </div>
@@ -1022,13 +1026,17 @@
     </div>
 
     <script>
-        function openPdfReader(fileUrl, title) {
+                function openPdfReader(fileUrl, title) {
+            if (window.innerWidth <= 768) {
+                window.open(fileUrl, '_blank');
+                return;
+            }
             var frame = document.getElementById('pdfFrame');
             var nativeLink = document.getElementById('pdfNativeLink');
             var modalTitle = document.getElementById('pdfModalTitle');
             var modalBox = document.getElementById('pdfModalBox');
 
-            frame.src = fileUrl;
+            frame.src = fileUrl + '#view=FitH';
             nativeLink.href = fileUrl;
             modalTitle.innerText = title;
             modalBox.style.display = 'flex';
