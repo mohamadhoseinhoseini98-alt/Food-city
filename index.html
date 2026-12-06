@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food City | The World's First Gamified Culinary Theme Park</title>
+    <meta name="description" content="Discover Food City — a multi-sensory culinary entertainment megaproject tailored for GCC & global tourist capitals.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #07080a;
+            --bg-card: #0f1117;
+            --bg-card-border: rgba(212, 175, 55, 0.18);
+            --gold-primary: #d4af37;
+            --gold-light: #f5e6a8;
+            --gold-glow: rgba(212, 175, 55, 0.25);
+            --text-main: #f8fafc;
+            --text-muted: #8e9bb0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+        body { 
+            background-color: var(--bg-deep); 
+            color: var(--text-main); 
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; 
+            line-height: 1.6; 
+            overflow-x: hidden; 
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .ambient-glow { 
+            position: fixed; 
+            width: 750px; 
+            height: 350px; 
+            border-radius: 50%; 
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.16) 0%, rgba(7, 8, 10, 0) 70%); 
+            top: -120px; 
+            left: 50%; 
+            transform: translateX(-50%); 
+            z-index: 0; 
+            pointer-events: none; 
+        }
+
+        .container { 
+            max-width: 1180px; 
+            margin: 0 auto; 
+            padding: 0 24px; 
+            position: relative; 
+            z-index: 1; 
+        }
+
+        /* --- HEADER & BRAND LOGO --- */
+        header { 
+            padding: 14px 0; 
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15); 
+            backdrop-filter: blur(20px); 
+            -webkit-backdrop-filter: blur(20px);
+            position: sticky; 
+            top: 0; 
+            z-index: 100; 
+            background: rgba(7, 8, 10, 0.92); 
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7);
+        }
+        .nav-wrap { 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            gap: 16px;
+        }
+        .brand-logo { 
+            display: inline-flex; 
+            align-items: center; 
+            text-decoration: none; 
+        }
+        .brand-logo-img {
+            height: 52px;
+            width: auto;
+            max-width: 180px;
+            object-fit: contain;
+            border-radius: 8px;
+            filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.4));
+            transition: transform 0.25s ease;
+        }
+        .brand-logo-img:hover {
+            transform: scale(1.02);
+        }
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .nav-status-badge { 
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.72rem; 
+            text-transform: uppercase; 
+            letter-spacing: 1.8px; 
+            background: rgba(212, 175, 55, 0.08); 
+            color: var(--gold-light); 
+            padding: 7px 16px; 
+            border-radius: 40px; 
+            border: 1px solid rgba(212, 175, 55, 0.28); 
+            font-weight: 600;
+        }
+        .pulse-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #d4af37;
+            box-shadow: 0 0 8px #d4af37;
+            animation: pulseGlow 2s infinite ease-in-out;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.8); }
+        }
+        .btn-header-cta {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.22) 0%, rgba(212, 175, 55, 0.06) 100%);
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-light);
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            padding: 8px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            box-shadow: 0 0 14px rgba(212, 175, 55, 0.15);
+        }
+        @media (max-width: 640px) {
+            .nav-status-badge { display: none; }
+            .btn-header-cta { padding: 7px 14px; font-size: 0.72rem; }
+            .brand-logo-img { height: 46px; }
+        }
+
+         /* --- HERO SECTION (NEW LAYOUT & 3D TILT) --- */
+        .hero { padding: 40px 0 60px; text-align: center; }
+        .hero-tag { display: inline-block; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 3px; color: var(--gold-primary); margin-bottom: 14px; font-weight: 600; }
+        .hero h1 { font-family: 'Cinzel', serif; font-size: clamp(1.9rem, 5vw, 3.6rem); font-weight: 800; line-height: 1.2; margin-bottom: 24px; background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 60%, #94a3b8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        .masterplan-box { max-width: 900px; margin: 0 auto 30px; perspective: 1000px; }
+        .masterplan-img-wrap { width: 100%; border-radius: 18px; overflow: hidden; border: 1px solid rgba(212, 175, 55, 0.35); box-shadow: 0 15px 40px rgba(0,0,0,0.8), 0 0 25px rgba(212,175,55,0.15); transition: transform 0.15s ease-out; }
+        .masterplan-img-wrap img { width: 100%; height: auto; display: block; object-fit: contain; }
+        
+        .hero-body { max-width: 720px; margin: 0 auto; }
+        .hero p { font-size: 1.05rem; color: var(--text-muted); margin-bottom: 26px; line-height: 1.7; }
+        .hero-cta { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+        .btn-gold { background: linear-gradient(135deg, #d4af37 0%, #aa820a 100%); color: #07080a; font-weight: 700; font-size: 0.95rem; padding: 14px 32px; border-radius: 10px; text-decoration: none; box-shadow: 0 10px 25px rgba(212, 175, 55, 0.28); border: none; cursor: pointer; }
+        .btn-outline { background: transparent; color: var(--text-main); font-weight: 600; font-size: 0.95rem; padding: 14px 32px; border-radius: 10px; text-decoration: none; border: 1px solid rgba(255, 255, 255, 0.12); }
+
+        /* --- METRICS --- */
+        .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin: 60px 0 80px; }
+        .metric-card { background: var(--bg-card); border: 1px solid var(--bg-card-border); border-radius: 14px; padding: 28px 24px; text-align: center; }
+        .metric-value { font-family: 'Cinzel', serif; font-size: 2.2rem; font-weight: 700; color: var(--gold-primary); margin-bottom: 6px; }
+        .metric-label { font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+
+        /* --- VISUAL SHOWCASE / RENDERS GALLERY --- */
+        .section-header { text-align: center; margin-bottom: 48px; }
+        .section-header h2 { font-family: 'Cinzel', serif; font-size: 2.2rem; margin-bottom: 12px; color: #ffffff; }
+        .section-header p { color: var(--text-muted); max-width: 580px; margin: 0 auto; }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            margin-bottom: 90px;
+        }
+        .gallery-card {
+            background: var(--bg-card);
+            border: 1px solid var(--bg-card-border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .gallery-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(212, 175, 55, 0.5);
+        }
+        .gallery-img-wrap {
+            width: 100%;
+            height: 230px;
+            overflow: hidden;
+            background: #151822;
+            position: relative;
+        }
+        .gallery-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .gallery-card:hover .gallery-img-wrap img {
+            transform: scale(1.05);
+        }
+        .gallery-content {
+            padding: 22px;
+        }
+        .gallery-tag {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--gold-primary);
+            font-weight: 600;
+            margin-bottom: 6px;
+            display: block;
+        }
+        .gallery-content h3 {
+            font-size: 1.2rem;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+        .gallery-content p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* --- FEATURES --- */
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin-bottom: 90px; }
+        .feature-card { background: var(--bg-card); border: 1px solid var(--bg-card-border); border-radius: 16px; padding: 32px; }
+        .feature-icon { width: 44px; height: 44px; border-radius: 10px; background: rgba(212, 175, 55, 0.1); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; color: var(--gold-primary); font-size: 1.2rem; }
+        .feature-card h3 { font-size: 1.25rem; margin-bottom: 12px; color: #fff; }
+        .feature-card p { color: var(--text-muted); font-size: 0.95rem; }
+
+        /* --- VIP FORM --- */
+        .register-box { background: linear-gradient(180deg, #13151c 0%, #0a0b0e 100%); border: 1px solid var(--gold-primary); border-radius: 20px; padding: 48px 30px; max-width: 680px; margin: 0 auto 90px; text-align: center; }
+        .register-box h2 { font-family: 'Cinzel', serif; font-size: 2rem; margin-bottom: 10px; color: var(--gold-primary); }
+        .register-box p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 28px; }
+        .reg-form { display: flex; flex-direction: column; gap: 16px; text-align: left; }
+        .form-group label { display: block; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 1px; color: #cbd5e1; margin-bottom: 6px; }
+        .form-group input, .form-group select { width: 100%; background: #07080a; border: 1px solid rgba(212, 175, 55, 0.25); padding: 14px 16px; border-radius: 8px; color: #fff; font-size: 0.95rem; outline: none; }
+        
+        /* --- NEWS --- */
+        .news-section { margin-bottom: 90px; }
+        .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+        .news-item { background: var(--bg-card); border: 1px solid var(--bg-card-border); border-radius: 14px; padding: 24px; }
+        .news-date { font-size: 0.75rem; color: var(--gold-primary); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+        .news-item h3 { font-size: 1.15rem; margin-bottom: 10px; color: #fff; }
+        .news-item p { color: var(--text-muted); font-size: 0.9rem; }
+        
+        footer { border-top: 1px solid rgba(255, 255, 255, 0.08); padding: 40px 0; text-align: center; font-size: 0.85rem; color: var(--text-muted); }
+        .footer-links { margin-top: 12px; display: flex; justify-content: center; gap: 24px; }
+        .footer-links a { color: var(--gold-primary); text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="ambient-glow"></div>
+    <header>
+        <div class="container nav-wrap">
+            <a href="#" class="brand-logo" aria-label="Food City Homepage">
+                <img src="logo.png" class="brand-logo-img" alt="Food City Logo">
+            </a>
+            <div class="nav-actions">
+                <span class="nav-status-badge">
+                    <span class="pulse-dot"></span>
+                    GCC Initiative 2026/27
+                </span>
+                <a href="#register" class="btn-header-cta">Priority Access</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+          <!-- HERO -->
+        <section class="hero">
+            <span class="hero-tag">Next-Gen Experiential Infrastructure</span>
+            <h1>The World's First Gamified<br>Culinary Theme Park</h1>
+
+            <!-- Full Masterplan Frame -->
+            <div class="masterplan-box">
+                <div class="masterplan-img-wrap" id="masterplanCard">
+                    <img src="hero.jpg" alt="Food City Masterplan Overview">
+                </div>
+            </div>
+
+            <!-- Content & Buttons Below Photo -->
+            <div class="hero-body">
+                <p>A flagship destination merging live masterclass pavilions, kinetic architecture, and multi-tier culinary immersion tailored for GCC & global tourist capitals.</p>
+                <div class="hero-cta">
+                    <a href="#register" class="btn-gold">Join VIP Priority List</a>
+                    <a href="mailto:invest@discoverfoodcity.com" class="btn-outline">Institutional Data Room</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- METRICS -->
+        <section class="metrics-grid">
+            <div class="metric-card"><div class="metric-value">5</div><div class="metric-label">Synergistic Revenue Streams</div></div>
+            <div class="metric-card"><div class="metric-value">$120+</div><div class="metric-label">Target Average Guest Spend</div></div>
+            <div class="metric-card"><div class="metric-value">365</div><div class="metric-label">All-Season Operations</div></div>
+            <div class="metric-card"><div class="metric-value">GCC</div><div class="metric-label">Target Prime Hubs</div></div>
+        </section>
+
+            <!-- SIGNATURE IMMERSIVE EXPERIENCES -->
+        <section>
+            <div class="section-header">
+                <span class="hero-tag">Signature Attractions</span>
+                <h2>Iconic Immersive Dining</h2>
+                <p>Merging kinetic attractions with world-class culinary entertainment.</p>
+            </div>
+            
+            <div class="gallery-grid" id="renders-gallery">
+                <!-- Experience 1: Ferris Wheel -->
+                <div class="gallery-card">
+                    <div class="gallery-img-wrap">
+                        <img src="wheel.jpg" alt="Ferris Wheel Sky Dining">
+                    </div>
+                    <div class="gallery-content">
+                        <span class="gallery-tag">Aerial Dining</span>
+                        <h3>Sky Cabin Gastronomy</h3>
+                        <p>Climate-controlled private capsules offering high-altitude curated tasting menus with panoramic skyline views.</p>
+                    </div>
+                </div>
+
+                <!-- Experience 2: Pedal Boat -->
+                <div class="gallery-card">
+                    <div class="gallery-img-wrap">
+                        <img src="boat.jpg" alt="Canal Pedal Boat Dining">
+                    </div>
+                    <div class="gallery-content">
+                        <span class="gallery-tag">Waterway Promenade</span>
+                        <h3>Lagoon Pedal Boat Dining</h3>
+                        <p>Private dining tables floating along illuminated botanical canals and scenic indoor waterways.</p>
+                    </div>
+                </div>
+
+                <!-- Experience 3: Chairlift -->
+                <div class="gallery-card">
+                    <div class="gallery-img-wrap">
+                        <img src="lift.jpg" alt="Canopy Chairlift Dining">
+                    </div>
+                    <div class="gallery-content">
+                        <span class="gallery-tag">Canopy Adventure</span>
+                        <h3>Alpine Chairlift Dining</h3>
+                        <p>An open-air dining journey suspended above the lush park canopy for a thrilling gastronomic experience.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- FEATURES -->
+        <section>
+            <div class="section-header">
+                <h2>A Transformed Experience</h2>
+                <p>Bridging luxury gastronomy with theme park operational scalability.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card"><div class="feature-icon">★</div><h3>Gamified Dining Quests</h3><p>Proprietary location-based interaction connecting guests with secret tasting menus, culinary challenges, and master artisan workshops.</p></div>
+                <div class="feature-card"><div class="feature-icon">◈</div><h3>Global Gastronomy Arenas</h3><p>Rotational pavilions featuring Michelin-starred culinary talent, hyper-local street food masters, and automated precision kitchens.</p></div>
+                <div class="feature-card"><div class="feature-icon">✦</div><h3>Institutional Scalability</h3><p>Optimized CAPEX frameworks with heavy B2B sponsorship models, commercial licensing, and retail-entertainment integration.</p></div>
+            </div>
+        </section>
+
+        <!-- FORM -->
+        <section id="register" class="register-box">
+            <h2>Priority Access & Early Allotment</h2>
+            <p>Register to secure guaranteed reservation allocations and receive closed-door project updates prior to regional launches.</p>
+            <form class="reg-form" action="https://formsubmit.co/24ed3720c9875dd03d330914ba30dea0" method="POST">
+                <input type="hidden" name="_subject" value="New Food City VIP Registration!">
+                <input type="hidden" name="_captcha" value="false">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" name="name" required placeholder="e.g. Alexander Vance">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" required placeholder="name@domain.com">
+                </div>
+                <div class="form-group">
+                    <label>Interest Category</label>
+                    <select name="category">
+                        <option value="General VIP Access">Early Guest VIP Access</option>
+                        <option value="Commercial Brand Partnership">Commercial / Brand Partnership</option>
+                        <option value="Institutional Investor / Data Room">Institutional Investor (Data Room Request)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-gold" style="width: 100%; margin-top: 10px;">Submit Registration</button>
+            </form>
+        </section>
+
+        <!-- NEWS -->
+        <section class="news-section">
+            <div class="section-header"><h2>Executive Dispatches & Updates</h2><p>Strategic milestones, masterplanning progress, and regional engagements.</p></div>
+            <div class="news-grid">
+                <article class="news-item"><div class="news-date">Market Expansion</div><h3>GCC Strategic Market Study Completed</h3><p>Comprehensive feasibility and financial models finalized for flagship tourist hubs, integrating multi-seasonal guest flow projections.</p></article>
+                <article class="news-item"><div class="news-date">Masterplanning</div><h3>Next-Gen Kinetic Pavilion Architecture</h3><p>Core design blueprints optimized for both climate-controlled indoor biomes and dynamic open-air evening promenades.</p></article>
+                <article class="news-item"><div class="news-date">Investor Relations</div><h3>Institutional Inquiries & Licensing Outreach</h3><p>Initial engagements opened with development partners and international entertainment conglomerates.</p></article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Food City Megaproject. All Rights Reserved.</p>
+            <div class="footer-links">
+                <a href="mailto:invest@discoverfoodcity.com">invest@discoverfoodcity.com</a>
+                <a href="https://discoverfoodcity.com">discoverfoodcity.com</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const el = document.getElementById('masterplanCard');
+        if (el) {
+            const onMove = (e) => {
+                const rect = el.getBoundingClientRect();
+                const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+                const y = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
+                const rotX = ((y - rect.height / 2) / (rect.height / 2)) * -10;
+                const rotY = ((x - rect.width / 2) / (rect.width / 2)) * 10;
+                el.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg) scale(1.02)`;
+            };
+            const onReset = () => { el.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)'; };
+            el.addEventListener('mousemove', onMove);
+            el.addEventListener('mouseleave', onReset);
+            el.addEventListener('touchmove', onMove);
+            el.addEventListener('touchend', onReset);
+        }
+    </script>
+
+</body>
+</html>
