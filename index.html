@@ -491,6 +491,30 @@
      }
             
     </script>
+        }
 
+        function toggleCardVideo(box) {
+            const video = box.querySelector('video');
+            if (!video) return;
+
+            // توقف سایر ویدیوها در صورت پخش بودن
+            document.querySelectorAll('.card-video-box video').forEach(v => {
+                if (v !== video && !v.paused) {
+                    v.pause();
+                    v.parentElement.classList.remove('playing');
+                }
+            });
+
+            if (video.paused) {
+                video.play();
+                box.classList.add('playing');
+            } else {
+                video.pause();
+                box.classList.remove('playing');
+            }
+        }
+    </script>
 </body>
 </html>
+
+
