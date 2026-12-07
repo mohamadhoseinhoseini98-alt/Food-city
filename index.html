@@ -211,10 +211,11 @@
             text-transform: uppercase;
             letter-spacing: 1px;
         }
-        .pdf-card-img {
+                .pdf-card-img {
             width: 100%;
-            height: 170px;
-            object-fit: cover;
+            height: 185px;
+            object-fit: contain;
+            background: rgba(0, 0, 0, 0.4);
             border-radius: 12px;
             margin-bottom: 12px;
             border: 1px solid rgba(223, 183, 67, 0.3);
@@ -546,8 +547,33 @@
         
         .masterplan-box { max-width: 900px; margin: 0 auto 30px; perspective: 1000px; }
         .masterplan-img-wrap { width: 100%; border-radius: 18px; overflow: hidden; border: 1px solid rgba(212, 175, 55, 0.35); box-shadow: 0 15px 40px rgba(0,0,0,0.8), 0 0 25px rgba(212,175,55,0.15); transition: transform 0.15s ease-out; }
-        .masterplan-img-wrap img { width: 100%; height: auto; display: block; object-fit: contain; }
         
+                .masterplan-img-wrap img { 
+            width: 100%; 
+            height: auto; 
+            display: block; 
+            object-fit: contain;
+            animation: smoothDrift 16s ease-in-out infinite alternate;
+            will-change: transform;
+        }
+
+        @keyframes smoothDrift {
+            0% {
+                transform: scale(1) translate(0, 0);
+            }
+            25% {
+                transform: scale(1.03) translate(-8px, -5px);
+            }
+            50% {
+                transform: scale(1.01) translate(6px, -4px);
+            }
+            75% {
+                transform: scale(1.04) translate(-4px, 5px);
+            }
+            100% {
+                transform: scale(1.02) translate(5px, 2px);
+            }
+        }
         .hero-body { max-width: 720px; margin: 0 auto; }
         .hero p { font-size: 1.05rem; color: var(--text-muted); margin-bottom: 26px; line-height: 1.7; }
         .hero-cta { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
