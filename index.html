@@ -580,14 +580,14 @@
         .btn-gold { background: linear-gradient(135deg, #d4af37 0%, #aa820a 100%); color: #07080a; font-weight: 700; font-size: 0.95rem; padding: 14px 32px; border-radius: 10px; text-decoration: none; box-shadow: 0 10px 25px rgba(212, 175, 55, 0.28); border: none; cursor: pointer; }
         .btn-outline { background: transparent; color: var(--text-main); font-weight: 600; font-size: 0.95rem; padding: 14px 32px; border-radius: 10px; text-decoration: none; border: 1px solid rgba(255, 255, 255, 0.12); }
 
-                     /* --- DYNAMIC VERTICAL METRICS TICKER (GRAND LUXURY EDITION) --- */
+                            /* --- DYNAMIC VERTICAL METRICS TICKER (GRAND LUXURY EDITION) --- */
         .metrics-ticker-wrap {
             max-width: 960px;
             margin: 35px auto 55px;
             background: linear-gradient(145deg, rgba(21, 24, 30, 0.94), rgba(12, 14, 18, 0.98));
             border: 1.5px solid rgba(223, 183, 67, 0.4);
             border-radius: 18px;
-            padding: 18px 24px;
+            padding: 16px 24px;
             display: flex;
             align-items: center;
             gap: 20px;
@@ -619,7 +619,7 @@
             animation: pulseGlow 1.8s infinite;
         }
         .ticker-slider-window {
-            height: 80px;
+            height: 75px;
             overflow: hidden;
             position: relative;
             flex: 1;
@@ -630,7 +630,7 @@
             animation: verticalSlideTicker 16s cubic-bezier(0.65, 0, 0.35, 1) infinite;
         }
         .ticker-slide {
-            height: 80px;
+            height: 75px;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -642,7 +642,7 @@
             font-size: 1.25rem;
             font-weight: 800;
             line-height: 1.25;
-            margin-bottom: 5px;
+            margin-bottom: 4px;
             letter-spacing: 0.5px;
         }
         .ticker-slide-desc {
@@ -652,6 +652,48 @@
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+        }
+
+        @keyframes verticalSlideTicker {
+            0%, 20%   { transform: translateY(0); }
+            25%, 45%  { transform: translateY(-75px); }
+            50%, 70%  { transform: translateY(-150px); }
+            75%, 95%  { transform: translateY(-225px); }
+            100%      { transform: translateY(0); }
+        }
+
+        /* نسخه بزرگ و خوانا در موبایل */
+        @media (max-width: 640px) {
+            .metrics-ticker-wrap {
+                margin: 25px auto 45px;
+                padding: 14px 16px;
+                gap: 14px;
+            }
+            .ticker-badge {
+                font-size: 0.72rem;
+                padding: 8px 14px;
+                letter-spacing: 1.2px;
+            }
+            .ticker-slider-window {
+                height: 72px;
+            }
+            .ticker-slide {
+                height: 72px;
+            }
+            .ticker-slide-title {
+                font-size: 1.05rem;
+                margin-bottom: 4px;
+            }
+            .ticker-slide-desc {
+                font-size: 0.82rem;
+            }
+            @keyframes verticalSlideTicker {
+                0%, 20%   { transform: translateY(0); }
+                25%, 45%  { transform: translateY(-72px); }
+                50%, 70%  { transform: translateY(-144px); }
+                75%, 95%  { transform: translateY(-216px); }
+                100%      { transform: translateY(0); }
+            }
         }
 
         @keyframes verticalSlideTicker {
