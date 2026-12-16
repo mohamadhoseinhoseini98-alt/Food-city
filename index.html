@@ -1067,7 +1067,12 @@
             var nativeLink = document.getElementById('pdfNativeLink');
             var modalTitle = document.getElementById('pdfModalTitle');
             var modalBox = document.getElementById('pdfModalBox');
-
+            frame.src = fileUrl + '#view=FitH';
+            nativeLink.href = fileUrl;
+            modalTitle.innerText = title;
+            modalBox.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
         function closePdfReader() {
             var modalBox = document.getElementById('pdfModalBox');
             var frame = document.getElementById('pdfFrame');
@@ -1078,13 +1083,7 @@
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') closePdfReader();
         });
-        function closePdfReader() {
-            var modalBox = document.getElementById('pdfModalBox');
-            var frame = document.getElementById('pdfFrame');
-            modalBox.style.display = 'none';
-            frame.src = '';
-            document.body.style.overflow = 'auto';
-        }
+        
 
         // 5. Rock-Solid Metric Ticker Auto-Rotate
         (function() {
