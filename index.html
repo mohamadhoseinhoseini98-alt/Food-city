@@ -28,7 +28,7 @@
             color: var(--text-main); 
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; 
             line-height: 1.6; 
-            overflow-x: hidden; 
+                         overflow-x: clip;
             -webkit-font-smoothing: antialiased;
         }
 
@@ -459,13 +459,13 @@
         .feature-card p { color: var(--text-muted); font-size: 0.95rem; }
 
         /* --- VIP FORM --- */
-        .register-box { background: linear-gradient(180deg, #13151c 0%, #0a0b0e 100%); border: 1px solid var(--gold-primary); border-radius: 20px; padding: 48px 30px; max-width: 680px; margin: 0 auto 90px; text-align: center; }
+               .register-box { background: linear-gradient(180deg, #13151c 0%, #0a0b0e 100%); border: 1px solid var(--gold-primary); border-radius: 20px; padding: 48px 30px; max-width: 680px; margin: 0 auto 90px; text-align: center; scroll-margin-top: 90px; }
         .register-box h2 { font-family: 'Cinzel', serif; font-size: 2rem; margin-bottom: 10px; color: var(--gold-primary); }
         .register-box p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 28px; }
         .reg-form { display: flex; flex-direction: column; gap: 16px; text-align: left; }
         .form-group label { display: block; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 1px; color: #cbd5e1; margin-bottom: 6px; }
         .form-group input, .form-group select { width: 100%; background: #07080a; border: 1px solid rgba(212, 175, 55, 0.25); padding: 14px 16px; border-radius: 8px; color: #fff; font-size: 0.95rem; outline: none; }
-
+        select option { background-color: #090a0d; color: #ffffff; }
         /* --- NEWS --- */
         .news-section { margin-bottom: 90px; }
         .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
@@ -534,7 +534,8 @@
             box-shadow: 0 20px 50px rgba(0,0,0,0.5);
         }
         .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
-        .form-group { margin-bottom: 16px; display: flex; flex-direction: column; gap: 6px; }
+                .inquiry-form-card .form-group { margin-bottom: 16px; display: flex; flex-direction: column; gap: 6px; }
+        .inquiry-form-card .form-row .form-group { margin-bottom: 0; }
         .form-input, .form-select, .form-textarea {
             width: 100%;
             background: #090a0d;
@@ -579,8 +580,7 @@
         }
 
         /* --- PERFORMANCE --- */
-        .cv { content-visibility: auto; contain-intrinsic-size: auto 700px; }
-        .news-section, .relations-section { content-visibility: auto; contain-intrinsic-size: auto 650px; }
+        
         @media (prefers-reduced-motion: reduce) {
             .masterplan-img-wrap img, .pulse-dot, .ticker-badge::before { animation: none; }
         }
@@ -899,7 +899,7 @@
                     </a>
 
                     <!-- Institutional Inquiries -->
-                    <div class="desk-contact-item">
+                                        <a href="mailto:invest@discoverfoodcity.com" class="desk-contact-item">
                         <div class="desk-icon">
                             <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
                         </div>
@@ -907,7 +907,7 @@
                             <div style="font-size: 0.72rem; color: var(--gold-light); text-transform: uppercase; letter-spacing: 1px;">Executive Inquiries</div>
                             <div style="font-weight: 600; color: #ffffff;">invest@discoverfoodcity.com</div>
                         </div>
-                    </div>
+                                        </a>
                 </div>
 
                 <!-- Right Column: Institutional Inquiry Form -->
