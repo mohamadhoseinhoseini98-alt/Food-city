@@ -912,7 +912,9 @@
 
                 <!-- Right Column: Institutional Inquiry Form -->
                 <div class="inquiry-form-card" id="vip-form" style="scroll-margin-top: 90px;">
-                    <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                                  <form action="https://formsubmit.co/24ed3720c9875dd03d330914ba30dea0" method="POST">
+                        <input type="hidden" name="_subject" value="New Food City Institutional Inquiry!">
+                        <input type="hidden" name="_captcha" value="false">
                         <div class="form-row">
                             <div class="form-group">
                                 <label>Full Name</label>
@@ -971,7 +973,7 @@
     </footer>
 
     <!-- ================= PDF INTERACTIVE MODAL READER ================= -->
-    <div id="pdfModalBox" class="pdf-modal">
+      <div id="pdfModalBox" class="pdf-modal" onclick="if(event.target === this) closePdfReader()">
         <div class="pdf-modal-window">
             <div class="pdf-modal-header">
                 <span id="pdfModalTitle" class="pdf-modal-title">Food City Dossier</span>
@@ -1066,13 +1068,16 @@
             var modalTitle = document.getElementById('pdfModalTitle');
             var modalBox = document.getElementById('pdfModalBox');
 
-            frame.src = fileUrl + '#view=FitH';
-            nativeLink.href = fileUrl;
-            modalTitle.innerText = title;
-            modalBox.style.display = 'flex';
-            document.body.style.overflow = 'hidden';
+        function closePdfReader() {
+            var modalBox = document.getElementById('pdfModalBox');
+            var frame = document.getElementById('pdfFrame');
+            modalBox.style.display = 'none';
+            frame.src = '';
+            document.body.style.overflow = '';
         }
-
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closePdfReader();
+        });
         function closePdfReader() {
             var modalBox = document.getElementById('pdfModalBox');
             var frame = document.getElementById('pdfFrame');
