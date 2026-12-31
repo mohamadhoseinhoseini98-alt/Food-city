@@ -637,6 +637,159 @@
         footer { border-top: 1px solid rgba(255, 255, 255, 0.08); padding: 40px 0; text-align: center; font-size: 0.85rem; color: var(--text-muted); }
         .footer-links { margin-top: 12px; display: flex; justify-content: center; gap: 24px; }
         .footer-links a { color: var(--gold-primary); text-decoration: none; }
+        /* ===== LUXURY POLISH OVERRIDES ===== */
+:root {
+    --gold-primary: #d8be7d;
+    --gold-light: #f2e4bd;
+    --bg-card-border: rgba(255, 255, 255, 0.07);
+}
+
+/* هدر شیشه‌ای مات بدون سایه‌اندازی زننده */
+header {
+    padding: 10px 0;
+    background: rgba(7, 8, 10, 0.78);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+.brand-logo-img {
+    height: 40px;
+    filter: none;
+}
+
+/* نور محیطی بسیار نرم به جای نقطه‌های تیز */
+.ambient-glow {
+    background:
+        radial-gradient(600px circle at 15% 15%, rgba(216, 190, 125, 0.07), transparent 60%),
+        radial-gradient(500px circle at 85% 65%, rgba(216, 190, 125, 0.05), transparent 60%);
+}
+
+/* تیتر اصلی روشن‌تر و لوکس‌تر */
+.hero h1 {
+    font-size: clamp(1.75rem, 4.8vw, 3.5rem);
+    line-height: 1.18;
+    background: linear-gradient(180deg, #ffffff 0%, #ede6d3 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.masterplan-img-wrap {
+    border: 1px solid rgba(216, 190, 125, 0.22);
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.75);
+}
+
+/* دکمه‌های طلایی شامپاینی مات بدون هاله زرد */
+.btn-gold,
+.btn-submit-inquiry {
+    background: linear-gradient(135deg, #e2c987 0%, #bfa059 100%);
+    color: #090a0d;
+    letter-spacing: 0.8px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
+}
+.btn-header-cta {
+    background: transparent;
+    border: 1px solid rgba(216, 190, 125, 0.55);
+    color: var(--gold-light);
+    box-shadow: none;
+    letter-spacing: 1px;
+}
+
+/* کادرهای آرام‌تر (Quiet Luxury) */
+.register-box {
+    background: linear-gradient(180deg, #13161c 0%, #0b0c10 100%);
+    border: 1px solid rgba(216, 190, 125, 0.24);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+.pdf-card,
+.gallery-card,
+.feature-card,
+.relations-info,
+.inquiry-form-card {
+    border: 1px solid rgba(255, 255, 255, 0.07);
+}
+.relations-info h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.55rem;
+    letter-spacing: 0.4px;
+}
+
+/* دکمه Play شیشه‌ای + محو شدن نرم پایین عکس ویدیوها */
+.card-video-box::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, #15181e 0%, rgba(21, 24, 30, 0) 42%);
+    pointer-events: none;
+    z-index: 1;
+}
+.play-btn-overlay {
+    z-index: 3;
+    width: 48px;
+    height: 48px;
+    background: rgba(10, 12, 16, 0.45);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.42);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+.play-btn-overlay svg {
+    fill: #ffffff;
+    width: 18px;
+    height: 18px;
+}
+
+/* فلش واضح شامپاینی برای منوهای کشویی */
+.form-group select,
+.form-select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 40px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23d8be7d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+}
+
+/* رفع شکستن خط در بخش Dossier */
+.pdf-carousel-header {
+    gap: 10px;
+}
+.pdf-carousel-title {
+    font-size: 0.7rem;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+}
+.pdf-swipe-hint {
+    white-space: nowrap;
+    font-size: 0.68rem;
+}
+.pdf-card-footer {
+    gap: 8px;
+}
+.pdf-meta-pages,
+.pdf-read-action {
+    white-space: nowrap;
+}
+
+/* رفع فشردگی بخش PILLARS در موبایل */
+@media (max-width: 640px) {
+    .metrics-ticker-wrap {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 18px 20px;
+        border: 1px solid rgba(216, 190, 125, 0.22);
+    }
+    .ticker-content {
+        width: 100%;
+        min-height: 62px;
+    }
+    .ticker-slide-title {
+        font-size: 1.02rem;
+    }
+    .pdf-carousel-title svg {
+        display: none;
+    }
+}
     </style>
 </head>
 <body>
