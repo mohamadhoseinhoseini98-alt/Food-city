@@ -1098,5 +1098,58 @@
             }, 3800);
         })();
     </script>
+    <script>
+document.querySelectorAll('.reg-form, #vip-form form').forEach(form => {
+    form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        const btn = form.querySelector('button[type="submit"]');
+        const originalText = btn.innerText;
+        btn.disabled = true;
+        btn.innerText = 'Sending...';
+
+        // حذف پیام خطا یا موفقیت قبلی
+        const oldMsg = form.querySelector('.form-status-msg');
+        if (oldMsg) oldMsg.remove();
+
+        const statusMsg = document.createElement('div');
+        statusMsg.className = 'form-status-msg';
+        statusMsg.style.cssText = 'margin-top:14px;padding:12px 16px;border-radius:10px;font-size:0.9rem;text-align:center;';
+
+        try {
+            // تبدیل خودکار آدرس به نسخه AJAX
+            const ajaxUrl = form.action.replace('https://formsubmit.co/', 'https://formsubmit.co/ajax/');
+            const formData = new FormData(form);
+
+            const response = await fetch(ajaxUrl, {
+                method: 'POST',
+                headers: { 'Accept': 'application/json' },
+                body: formData
+            });
+
+            const result = await response.json();
+
+            if (response.ok && (result.success === 'true' || result.success === true)) {
+                statusMsg.style.background = 'rgba(223, 183, 67, 0.12)';
+                statusMsg.style.border = '1px solid #dfb743';
+                statusMsg.style.color = '#fef1c8';
+                statusMsg.innerText = 'Thank you! Your submission has been received. Our team will contact you shortly.';
+                form.reset();
+            } else {
+                throw new Error(result.message || 'Submission could not be completed.');
+            }
+        } catch (err) {
+            statusMsg.style.background = 'rgba(239, 68, 68, 0.12)';
+            statusMsg.style.border = '1px solid rgba(239, 68, 68, 0.5)';
+            statusMsg.style.color = '#fecaca';
+            statusMsg.innerText = 'Error: ' + (err.message || 'Please try again or email invest@discoverfoodcity.com.');
+        } finally {
+            form.appendChild(statusMsg);
+            btn.disabled = false;
+            btn.innerText = originalText;
+        }
+    });
+});
+</script>
 </body>
 </html>
