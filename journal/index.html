@@ -56,10 +56,8 @@ description: "All published dispatches, market research, and hospitality insight
             transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
         }
         .news-card:hover { transform: translateY(-4px); border-color: rgba(216, 190, 125, 0.38); box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45); }
-        .news-card-media { position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: #0b0d11; flex-shrink: 0; }
-        .news-card-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.55s ease; }
-        .news-card:hover .news-card-media img { transform: scale(1.04); }
-        .news-card-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, #15181e 0%, rgba(21, 24, 30, 0) 45%); pointer-events: none; }
+                .news-card-media { position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: var(--bg-card); flex-shrink: 0; }
+        .news-card-media img { width: 100%; height: 100%; object-fit: contain; display: block; }
         .news-card-body { display: flex; flex-direction: column; flex: 1; padding: 22px 24px 24px; }
         .news-card-meta { font-size: 0.68rem; color: var(--gold-primary); text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; display: flex; gap: 8px; align-items: center; }
         .news-card-meta span.date { color: var(--text-muted); font-weight: 500; letter-spacing: 0.4px; text-transform: none; }
