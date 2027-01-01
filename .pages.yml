@@ -1,0 +1,54 @@
+media:
+  input: assets/journal
+  output: /assets/journal
+
+content:
+  - name: posts
+    label: Journal Posts
+    type: collection
+    path: _posts
+    filename: '{year}-{month}-{day}-{primary}.md'
+    view:
+      fields: [title, category, date, published]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: layout
+        label: Layout
+        type: string
+        default: post
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: category
+        label: Category
+        type: string
+        default: "Hospitality Insights"
+        required: true
+      - name: date
+        label: Publish Date
+        type: date
+        required: true
+      - name: image
+        label: Cover Image (16:10 recommended)
+        type: image
+        required: true
+      - name: description
+        label: Short Excerpt & SEO Description (150-160 chars)
+        type: text
+        required: true
+      - name: author
+        label: Author
+        type: string
+        default: "Mohammadhossein Hosseini"
+      - name: published
+        label: Published
+        type: boolean
+        default: true
+      - name: body
+        label: Full Article
+        type: rich-text
