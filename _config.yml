@@ -1,0 +1,26 @@
+title: "Food City"
+description: "Executive dispatches, experiential hospitality insights, and development updates from Food City — the world's first gamified culinary theme park."
+url: "https://discoverfoodcity.com"
+baseurl: ""
+permalink: /journal/:title/
+timezone: Europe/Berlin
+future: true
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-feed
+
+author:
+  name: "Mohammadhossein Hosseini"
+
+social:
+  name: "Food City"
+  links:
+    - https://www.linkedin.com/in/mohammadhossein-hosseini-09aa86373
+
+twitter:
+  card: summary_large_image
+
+exclude:
+  - .pages.yml
