@@ -89,17 +89,17 @@
             -webkit-text-fill-color: transparent;
         }
         .post-lead { font-size: 1.08rem; color: #cbd5e1; line-height: 1.7; margin-bottom: 32px; max-width: 780px; }
-        .post-hero-media {
+                .post-hero-media {
             width: 100%;
-            aspect-ratio: 16 / 9;
+            max-width: 740px;
             border-radius: 18px;
             overflow: hidden;
             border: 1px solid rgba(216, 190, 125, 0.22);
             box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
-            margin-bottom: 44px;
-            background: #0b0d11;
+            margin: 0 auto 44px;
+            background: var(--bg-card);
         }
-        .post-hero-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .post-hero-media img { width: 100%; height: auto; object-fit: contain; display: block; }
         .post-prose { max-width: 740px; margin: 0 auto; font-size: 1.02rem; color: #dce3ec; line-height: 1.85; }
         .post-prose h2 { font-family: 'Cinzel', serif; color: var(--gold-light); font-size: 1.48rem; margin: 38px 0 14px; line-height: 1.3; }
         .post-prose h3 { color: #ffffff; font-size: 1.18rem; margin: 28px 0 10px; }
@@ -181,14 +181,8 @@
             transition: transform 0.3s ease, border-color 0.3s ease;
         }
         .news-card:hover { transform: translateY(-4px); border-color: rgba(216, 190, 125, 0.38); }
-        .news-card-media { position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: #0b0d11; flex-shrink: 0; }
-        .news-card-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.55s ease; }
-        .news-card:hover .news-card-media img { transform: scale(1.04); }
-        .news-card-media::after {
-            content: ""; position: absolute; inset: 0;
-            background: linear-gradient(to top, #15181e 0%, rgba(21, 24, 30, 0) 45%);
-            pointer-events: none;
-        }
+                .news-card-media { position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: var(--bg-card); flex-shrink: 0; }
+        .news-card-media img { width: 100%; height: 100%; object-fit: contain; display: block; }
         .news-card-body { display: flex; flex-direction: column; flex: 1; padding: 20px 22px 22px; }
         .news-card-meta { font-size: 0.68rem; color: var(--gold-primary); text-transform: uppercase; letter-spacing: 1.4px; font-weight: 700; display: flex; gap: 8px; align-items: center; }
         .news-card-meta span.date { color: var(--text-muted); font-weight: 500; letter-spacing: 0.4px; text-transform: none; }
