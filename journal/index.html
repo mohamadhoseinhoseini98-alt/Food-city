@@ -1,0 +1,129 @@
+---
+layout: null
+title: "Journal & Executive Dispatches"
+description: "All published dispatches, market research, and hospitality insights from Food City."
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% seo %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+    <style>
+        :root {
+            --bg-deep: #0e1013;
+            --bg-card: #15181e;
+            --border-subtle: rgba(255, 255, 255, 0.07);
+            --gold-primary: #d8be7d;
+            --gold-light: #f2e4bd;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: var(--bg-deep); color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6; -webkit-font-smoothing: antialiased;
+        }
+        .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+        header {
+            padding: 10px 0; position: sticky; top: 0; z-index: 100;
+            background: rgba(7, 8, 10, 0.78); backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px); border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .nav-wrap { display: flex; align-items: center; justify-content: space-between; }
+        .brand-logo-img { height: 42px; width: auto; display: block; object-fit: contain; }
+        .btn-header-cta {
+            border: 1px solid rgba(216, 190, 125, 0.55); color: var(--gold-light);
+            font-size: 0.72rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+            padding: 8px 16px; border-radius: 8px; text-decoration: none;
+        }
+        .journal-hero { text-align: center; padding: 64px 0 48px; }
+        .hero-tag { display: inline-block; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 3px; color: var(--gold-primary); margin-bottom: 12px; font-weight: 600; }
+        .journal-hero h1 {
+            font-family: 'Cinzel', serif; font-size: clamp(2rem, 4.5vw, 3.1rem); margin-bottom: 14px;
+            background: linear-gradient(180deg, #fff 0%, #ede6d3 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .journal-hero p { color: var(--text-muted); max-width: 600px; margin: 0 auto; font-size: 1rem; }
+        .news-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: stretch; margin-bottom: 90px; }
+        .news-card {
+            display: flex; flex-direction: column; height: 100%;
+            background: var(--bg-card); border: 1px solid var(--border-subtle);
+            border-radius: 18px; overflow: hidden; text-decoration: none;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .news-card:hover { transform: translateY(-4px); border-color: rgba(216, 190, 125, 0.38); box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45); }
+        .news-card-media { position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: #0b0d11; flex-shrink: 0; }
+        .news-card-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.55s ease; }
+        .news-card:hover .news-card-media img { transform: scale(1.04); }
+        .news-card-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, #15181e 0%, rgba(21, 24, 30, 0) 45%); pointer-events: none; }
+        .news-card-body { display: flex; flex-direction: column; flex: 1; padding: 22px 24px 24px; }
+        .news-card-meta { font-size: 0.68rem; color: var(--gold-primary); text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; display: flex; gap: 8px; align-items: center; }
+        .news-card-meta span.date { color: var(--text-muted); font-weight: 500; letter-spacing: 0.4px; text-transform: none; }
+        .news-card h3 {
+            font-family: 'Cinzel', serif; font-size: 1.06rem; line-height: 1.38; color: #fff; margin: 10px 0;
+            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+            min-height: calc(1.06rem * 1.38 * 2);
+        }
+        .news-card p {
+            color: var(--text-muted); font-size: 0.87rem; line-height: 1.62; margin-bottom: 20px;
+            display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+            min-height: calc(0.87rem * 1.62 * 3);
+        }
+        .news-card-footer {
+            margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border-subtle);
+            display: flex; align-items: center; justify-content: space-between;
+            font-size: 0.71rem; letter-spacing: 1.3px; text-transform: uppercase; font-weight: 700; color: var(--gold-primary);
+        }
+        footer { border-top: 1px solid rgba(255, 255, 255, 0.08); padding: 36px 0; text-align: center; font-size: 0.84rem; color: var(--text-muted); }
+        footer a { color: var(--gold-primary); text-decoration: none; margin: 0 12px; }
+        @media (max-width: 960px) { .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 640px) { .news-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container nav-wrap">
+            <a href="{{ '/' | relative_url }}"><img src="{{ '/logo.png' | relative_url }}" class="brand-logo-img" alt="Food City Logo"></a>
+            <a href="{{ '/#register' | relative_url }}" class="btn-header-cta">Priority Access</a>
+        </div>
+    </header>
+    <main class="container">
+        <section class="journal-hero">
+            <span class="hero-tag">Food City Journal</span>
+            <h1>Executive Dispatches &amp; Updates</h1>
+            <p>Insights on experiential dining, kinetic architecture, and regional hospitality developments across GCC and global tourist capitals.</p>
+        </section>
+        <section class="news-grid">
+            {% for post in site.posts %}
+                <a href="{{ post.url | relative_url }}" class="news-card">
+                    <div class="news-card-media">
+                        <img src="{{ post.image | default: '/hero.jpg' | relative_url }}" alt="{{ post.title | escape }}" loading="lazy" decoding="async">
+                    </div>
+                    <div class="news-card-body">
+                        <div class="news-card-meta">
+                            <span>{{ post.category | default: "Dispatch" }}</span>
+                            <span class="date">· {{ post.date | date: "%b %d, %Y" }}</span>
+                        </div>
+                        <h3>{{ post.title }}</h3>
+                        <p>{{ post.description | default: post.excerpt | strip_html }}</p>
+                        <div class="news-card-footer">
+                            <span>Read Dispatch</span>
+                            <span>↗</span>
+                        </div>
+                    </div>
+                </a>
+            {% endfor %}
+        </section>
+    </main>
+    <footer>
+        <div class="container">
+            <p>© 2027 Food City Megaproject. All Rights Reserved.</p>
+            <p style="margin-top:10px;"><a href="{{ '/' | relative_url }}">Back to Home</a><a href="mailto:invest@discoverfoodcity.com">invest@discoverfoodcity.com</a></p>
+        </div>
+    </footer>
+</body>
+</html>
